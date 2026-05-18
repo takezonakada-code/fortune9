@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インターン採用テスト | 海外総代理店チーム</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #1a1814;
+    --ink-mid: #4a4640;
+    --ink-light: #9a9590;
+    --ink-faint: #e8e4de;
+    --paper: #f5f2ec;
+    --paper-white: #fdfbf8;
+    --accent: #c84b2f;
+    --accent-soft: #f0e8e3;
+    --col1: #4a3f7a;
+    --col1-bg: #EEEDFE;
+    --col2: #1d6e56;
+    --col2-bg: #E1F5EE;
+    --ai: #185FA5;
+    --ai-bg: #E6F1FB;
+    --font-serif: 'Noto Serif JP', serif;
+    --font-sans: 'Noto Sans JP', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); background: var(--paper); color: var(--ink); font-weight: 300; line-height: 1.8; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.25rem 3rem; display: flex; align-items: center; justify-content: space-between; background: rgba(245,242,236,0.92); backdrop-filter: blur(8px); border-bottom: 0.5px solid var(--ink-faint); }
+  .nav-logo { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--ink-mid); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 12px; font-weight: 400; color: var(--ink-mid); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; }
+  .hero-left { padding: 8rem 3rem 6rem 5rem; display: flex; flex-direction: column; justify-content: center; }
+  .hero-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--accent); text-transform: uppercase; margin-bottom: 2rem; display: flex; align-items: center; gap: 10px; animation: fadeUp 0.7s ease 0.1s both; }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+  .hero-title { font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 300; line-height: 1.35; color: var(--ink); margin-bottom: 1.5rem; animation: fadeUp 0.7s ease 0.25s both; }
+  .hero-title em { font-style: normal; color: var(--accent); }
+  .hero-sub { font-size: 14px; color: var(--ink-mid); line-height: 2; max-width: 420px; margin-bottom: 2rem; animation: fadeUp 0.7s ease 0.4s both; }
+  .ai-banner { display: flex; align-items: flex-start; gap: 12px; background: var(--ai-bg); border: 0.5px solid #b5d4f4; border-radius: 8px; padding: 1rem 1.25rem; max-width: 440px; margin-bottom: 2.5rem; animation: fadeUp 0.7s ease 0.5s both; }
+  .ai-banner-icon { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ai); flex-shrink: 0; margin-top: 2px; }
+  .ai-banner-text { font-size: 13px; color: #0C447C; line-height: 1.75; }
+  .ai-banner-text strong { font-weight: 500; }
+  .hero-meta { display: flex; gap: 2rem; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.55s both; }
+  .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .hero-meta-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-light); text-transform: uppercase; }
+  .hero-meta-val { font-size: 13px; font-weight: 400; color: var(--ink); }
+
+  .hero-right { background: var(--ink); display: flex; align-items: center; justify-content: center; padding: 6rem 4rem; position: relative; overflow: hidden; }
+  .hero-right::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px); }
+  .hero-card { position: relative; z-index: 1; border: 0.5px solid rgba(255,255,255,0.12); padding: 2.5rem; max-width: 360px; width: 100%; animation: fadeUp 0.7s ease 0.5s both; }
+  .hero-card-title { font-family: var(--font-serif); font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.9); margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 0.5px solid rgba(255,255,255,0.12); }
+  .flow-step { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 0.5px solid rgba(255,255,255,0.06); }
+  .flow-step:last-child { border-bottom: none; }
+  .flow-num { font-family: var(--font-mono); font-size: 10px; color: rgba(255,255,255,0.3); min-width: 40px; }
+  .flow-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .flow-text { font-size: 13px; color: rgba(255,255,255,0.65); }
+  .flow-text strong { font-weight: 500; color: rgba(255,255,255,0.92); }
+
+  section { padding: 7rem 5rem; }
+  .section-eyebrow { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; color: var(--ink-light); text-transform: uppercase; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+  .section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--ink-light); }
+  .section-title { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.5vw, 2.2rem); font-weight: 300; line-height: 1.4; margin-bottom: 1rem; }
+  .section-lead { font-size: 14px; color: var(--ink-mid); line-height: 2; max-width: 600px; margin-bottom: 4rem; }
+
+  .tests { background: var(--paper); }
+  .test-block { border: 0.5px solid var(--ink-faint); background: var(--paper-white); margin-bottom: -0.5px; }
+  .test-head { padding: 1.75rem 2rem; border-bottom: 0.5px solid var(--ink-faint); display: flex; align-items: center; gap: 14px; }
+  .test-badge { font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: 20px; }
+  .test-head-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 300; color: var(--ink); }
+  .test-head-sub { font-size: 12px; color: var(--ink-light); margin-top: 2px; }
+  .test-body { display: grid; grid-template-columns: 260px 1fr; }
+  .test-left { padding: 2rem; border-right: 0.5px solid var(--ink-faint); display: flex; flex-direction: column; gap: 1.25rem; }
+  .test-right { padding: 2rem 2.5rem; }
+  .tag { font-size: 11px; padding: 3px 9px; border-radius: 4px; background: var(--paper); color: var(--ink-mid); border: 0.5px solid var(--ink-faint); display: inline-block; margin: 2px 2px 0 0; }
+  .condition-box { background: var(--paper); border: 0.5px solid var(--ink-faint); border-radius: 6px; padding: 1rem 1.1rem; }
+  .condition-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-light); text-transform: uppercase; margin-bottom: 8px; }
+  .condition-item { font-size: 12px; color: var(--ink-mid); line-height: 1.9; display: flex; gap: 8px; }
+  .condition-item::before { content: '—'; color: var(--ink-light); flex-shrink: 0; }
+  .ai-note { background: var(--ai-bg); border: 0.5px solid #b5d4f4; border-radius: 6px; padding: 0.85rem 1rem; }
+  .ai-note-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ai); text-transform: uppercase; margin-bottom: 5px; }
+  .ai-note-text { font-size: 12px; color: #0C447C; line-height: 1.75; }
+  .q-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid var(--ink-faint); }
+  .q-item:last-child { border-bottom: none; }
+  .q-num { font-family: var(--font-mono); font-size: 11px; color: var(--ink-light); min-width: 28px; padding-top: 2px; }
+  .q-text { font-size: 13px; color: var(--ink); line-height: 1.7; }
+  .q-hint { font-size: 11px; color: var(--ink-light); margin-top: 3px; }
+
+  .eval-section { background: var(--ink); padding: 7rem 5rem; }
+  .eval-section .section-eyebrow { color: rgba(255,255,255,0.3); }
+  .eval-section .section-eyebrow::before { background: rgba(255,255,255,0.3); }
+  .eval-section .section-title { color: rgba(255,255,255,0.9); }
+  .eval-section .section-lead { color: rgba(255,255,255,0.45); }
+  .eval-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.06); }
+  .eval-item { background: var(--ink); padding: 1.75rem 1.5rem; }
+  .eval-num { font-family: var(--font-mono); font-size: 18px; color: rgba(255,255,255,0.1); margin-bottom: 1.25rem; }
+  .eval-name { font-family: var(--font-serif); font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.85); margin-bottom: 0.6rem; }
+  .eval-desc { font-size: 11px; color: rgba(255,255,255,0.38); line-height: 1.8; }
+
+  .cta { background: var(--accent-soft); padding: 7rem 5rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .cta .section-eyebrow { justify-content: center; }
+  .cta .section-eyebrow::before { display: none; }
+  .cta-title { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.5vw, 2.4rem); font-weight: 300; color: var(--ink); line-height: 1.4; max-width: 560px; margin-bottom: 1.25rem; }
+  .cta-sub { font-size: 13px; color: var(--ink-mid); margin-bottom: 3rem; line-height: 2; }
+  .cta-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 1rem 2.5rem; transition: background 0.2s, transform 0.15s; }
+  .cta-btn:hover { background: var(--accent); transform: translateY(-1px); }
+
+  footer { background: var(--ink); padding: 2.5rem 5rem; display: flex; align-items: center; justify-content: space-between; }
+  .footer-logo { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; color: rgba(255,255,255,0.3); text-transform: uppercase; }
+  .footer-note { font-size: 11px; color: rgba(255,255,255,0.2); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 6rem 2rem 3rem; }
+    .hero-right { padding: 3rem 2rem; min-height: 360px; }
+    section, .eval-section, .cta { padding: 4rem 2rem; }
+    .test-body { grid-template-columns: 1fr; }
+    .test-left { border-right: none; border-bottom: 0.5px solid var(--ink-faint); }
+    .eval-grid { grid-template-columns: 1fr 1fr; }
+    footer { padding: 2rem; flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Intern Test 2025</div>
+  <ul class="nav-links">
+    <li><a href="#tests">課題内容</a></li>
+    <li><a href="#eval">評価基準</a></li>
+    <li><a href="#apply">提出</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Internship Selection Test</div>
+    <h1 class="hero-title">
+      思考して、作る。<br>
+      <em>AIをフル活用</em>して、<br>
+      実務レベルで挑んでほしい。
+    </h1>
+    <p class="hero-sub">
+      マーケティングの思考力と、動画制作の実行力を2つの課題で測ります。
+      正解はありません。どう考え、どう形にするかを見ます。
+    </p>
+    <div class="ai-banner">
+      <span class="ai-banner-icon">AI</span>
+      <div class="ai-banner-text">
+        <strong>AIは積極的に使ってください。</strong><br>
+        ChatGPT・Claude・Gemini など、どのツールを使っても構いません。大切なのはAIを使いこなして質の高いアウトプットを出せるかどうかです。
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">提出形式</span>
+        <span class="hero-meta-val">Googleフォーム</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">制限時間</span>
+        <span class="hero-meta-val">なし（持ち帰り）</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">課題数</span>
+        <span class="hero-meta-val">全 2 課題</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">設問数</span>
+        <span class="hero-meta-val">全 8 問</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hero-card-title">全体の流れ</div>
+      <div class="flow-step">
+        <span class="flow-num">Test ①</span>
+        <span class="flow-dot" style="background:#a090d0;"></span>
+        <span class="flow-text"><strong>海外商品を発見</strong> → N1リサーチ</span>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num"></span>
+        <span class="flow-dot" style="opacity:0; width:7px;"></span>
+        <span class="flow-text" style="color:rgba(255,255,255,0.35); font-size:12px;">どの媒体で・どう売るかを設計</span>
+      </div>
+      <div class="flow-step" style="margin-top:6px;">
+        <span class="flow-num">Test ②</span>
+        <span class="flow-dot" style="background:#5dcaa5;"></span>
+        <span class="flow-text"><strong>自分の購入商品</strong>を分析</span>
+      </div>
+      <div class="flow-step">
+        <span class="flow-num"></span>
+        <span class="flow-dot" style="opacity:0; width:7px;"></span>
+        <span class="flow-text" style="color:rgba(255,255,255,0.35); font-size:12px;">Instagram ダイレクト広告動画を制作</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="tests" id="tests">
+  <div class="section-eyebrow">Test Contents</div>
+  <h2 class="section-title">課題内容</h2>
+  <p class="section-lead reveal">2つの課題はそれぞれ独立しています。順番通りに取り組んでください。</p>
+
+  <div class="test-block reveal">
+    <div class="test-head">
+      <span class="test-badge" style="background:var(--col1-bg);color:var(--col1);">Test ①</span>
+      <div>
+        <div class="test-head-title">海外商品の発見 → 市場分析 → N1リサーチ → 販売戦略</div>
+        <div class="test-head-sub">マーケティング思考プロセス・分析力を測る</div>
+      </div>
+    </div>
+    <div class="test-body">
+      <div class="test-left">
+        <div>
+          <span class="tag">海外ECリサーチ</span>
+          <span class="tag">市場分析</span>
+          <span class="tag">競合優位性</span>
+          <span class="tag">N1策定</span>
+          <span class="tag">媒体・戦術設計</span>
+        </div>
+        <div class="condition-box">
+          <div class="condition-label">条件・ルール</div>
+          <div class="condition-item" style="color:#8a3020;font-weight:500;">日本未発売・海外では販売中の商品に限定</div>
+          <div class="condition-item">完全リモート・出社不要</div>
+          <div class="condition-item">商品の購入は不要</div>
+        </div>
+        <div class="condition-box" style="margin-top:10px;">
+          <div class="condition-label">参考リサーチサイト 23選</div>
+          <div style="font-size:11px;color:var(--ink-light);margin-bottom:8px;">以下のカテゴリから自由に使用してください</div>
+          <div style="font-size:11px;font-weight:500;color:var(--ink-mid);margin:6px 0 4px;">海外クラウドファンディング</div>
+          <div class="condition-item"><a href="https://www.kickstarter.com/" style="color:var(--ai);text-decoration:none;">Kickstarter</a>（米）— 世界最大規模・審査厳しめ</div>
+          <div class="condition-item"><a href="https://www.indiegogo.com/" style="color:var(--ai);text-decoration:none;">Indiegogo</a>（米）— Kickstarterより審査緩め</div>
+          <div class="condition-item"><a href="https://www.wadiz.kr/home" style="color:var(--ai);text-decoration:none;">WADIZ</a>（韓）— 韓国最大手</div>
+          <div class="condition-item"><a href="https://www.flyingv.cc/" style="color:var(--ai);text-decoration:none;">Flying V</a>（台）— 台湾No.1</div>
+          <div class="condition-item"><a href="https://www.zeczec.com/" style="color:var(--ai);text-decoration:none;">ZECZEC</a>（台）— 台湾知名度高</div>
+          <div class="condition-item"><a href="https://izhongchou.taobao.com/" style="color:var(--ai);text-decoration:none;">造点新貨</a>（中）— タオバオ系</div>
+          <div class="condition-item"><a href="https://searchingc.com/" style="color:var(--ai);text-decoration:none;">SERCHING</a> — 海外クラファン横断検索</div>
+          <div style="font-size:11px;font-weight:500;color:var(--ink-mid);margin:10px 0 4px;">デザインアワード</div>
+          <div class="condition-item"><a href="https://www.red-dot.org/" style="color:var(--ai);text-decoration:none;">Red Dot Design Award</a>（独）</div>
+          <div class="condition-item"><a href="https://ifdesign.com/en/" style="color:var(--ai);text-decoration:none;">iF Design Award</a>（独）</div>
+          <div class="condition-item"><a href="https://www.idsa.org/awards-recognitions/idea/idea-gallery/" style="color:var(--ai);text-decoration:none;">IDEA</a>（米）</div>
+          <div class="condition-item"><a href="https://www.chi-athenaeum.org/" style="color:var(--ai);text-decoration:none;">Good Design</a>（米）</div>
+          <div class="condition-item"><a href="https://competition.adesignaward.com/winners.php" style="color:var(--ai);text-decoration:none;">A' Design Award</a>（伊）</div>
+          <div style="font-size:11px;font-weight:500;color:var(--ink-mid);margin:10px 0 4px;">展示会</div>
+          <div class="condition-item"><a href="https://www.jetro.go.jp/j-messe/" style="color:var(--ai);text-decoration:none;">JETRO</a> — 展示会情報収集</div>
+          <div class="condition-item"><a href="https://www.ces.tech/" style="color:var(--ai);text-decoration:none;">CES</a>（米）— クラファン上位メーカー多数出展</div>
+          <div class="condition-item"><a href="https://www.cantonfair.org.cn/en-US" style="color:var(--ai);text-decoration:none;">広州交易会</a>（中）— 大規模製品展示会</div>
+          <div class="condition-item"><a href="https://megashow.comasia.net.cn/" style="color:var(--ai);text-decoration:none;">MEGA SHOW</a>（香港）— アジア最大級見本市</div>
+          <div style="font-size:11px;font-weight:500;color:var(--ink-mid);margin:10px 0 4px;">海外 Amazon</div>
+          <div class="condition-item"><a href="https://www.amazon.com/" style="color:var(--ai);text-decoration:none;">Amazon.com</a>（米）</div>
+          <div class="condition-item"><a href="https://www.amazon.co.uk/" style="color:var(--ai);text-decoration:none;">Amazon.co.uk</a>（英）</div>
+          <div class="condition-item"><a href="https://www.amazon.de/" style="color:var(--ai);text-decoration:none;">Amazon.de</a>（独）</div>
+          <div style="font-size:11px;font-weight:500;color:var(--ink-mid);margin:10px 0 4px;">ファンディングサイト</div>
+          <div class="condition-item"><a href="https://wefunder.com/" style="color:var(--ai);text-decoration:none;">WeFunder</a>（米）</div>
+          <div class="condition-item"><a href="https://www.startengine.com/" style="color:var(--ai);text-decoration:none;">StartEngine</a>（米）</div>
+          <div class="condition-item"><a href="https://republic.com/" style="color:var(--ai);text-decoration:none;">Republic</a>（米）</div>
+          <div class="condition-item"><a href="https://netcapital.com/" style="color:var(--ai);text-decoration:none;">Netcapital</a>（米）</div>
+        </div>
+        <div class="condition-box" style="margin-top:10px;">
+          <div class="condition-label">分析フレームワーク（参考）</div>
+          <div class="condition-item">TAM — 商品カテゴリ全体の市場規模</div>
+          <div class="condition-item">SAM — 自分たちが実際にアプローチできる市場</div>
+          <div class="condition-item">SOM — 現実的に獲得できる市場シェア</div>
+          <div class="condition-item">市場成長率 (YoY) — 市場が伸びているか縮んでいるか</div>
+          <div class="condition-item">競合ポジション — 価格帯・強み・弱みの比較</div>
+          <div class="condition-item">参入障壁 — 規制・物流・言語など日本特有の壁</div>
+        </div>
+        <div class="ai-note">
+          <div class="ai-note-label">AI 活用OK</div>
+          <div class="ai-note-text">市場調査・TAM/SAM/SOM試算・競合分析・N1の肉付けなど、AIをフル活用してください。</div>
+        </div>
+      </div>
+      <div class="test-right">
+        <div class="q-item">
+          <span class="q-num">Q 01</span>
+          <div>
+            <div class="q-text">上記のリサーチサイトを参考に「日本未発売・海外では販売中の商品」を1つ選んでください。商品名・URL・どのサイトで発見したかを記載してください。</div>
+            <div class="q-hint">→ 自分で市場を嗅ぎ取れるか・発見力があるか</div>
+          </div>
+        </div>
+        <div class="q-item">
+          <span class="q-num">Q 02</span>
+          <div>
+            <div class="q-text">その商品のマーケティング分析をしてください。TAM・SAM・SOM（概算でOK）・市場成長率・主要競合の強み弱み・日本市場への参入障壁を整理してください。</div>
+            <div class="q-hint">→ 市場を数字と構造で捉えられるか</div>
+          </div>
+        </div>
+        <div class="q-item">
+          <span class="q-num">Q 03</span>
+          <div>
+            <div class="q-text">「なぜこの商品を日本で売るのか」「競合に対してどんな優位性があるのか」を具体的に説明してください。</div>
+            <div class="q-hint">→ 参入理由と競合優位性（USP）が明確に言えるか</div>
+          </div>
+        </div>
+        <div class="q-item">
+          <span class="q-num">Q 04</span>
+          <div>
+            <div class="q-text">この商品の「最も購買確度が高い1人（N1）」を具体的に描いてください。年齢・性別・職業・生活スタイル・悩み・なぜこの商品を買うのかまで。</div>
+            <div class="q-hint">→ ターゲットを1人の人間として解像度高く描けるか</div>
+          </div>
+        </div>
+        <div class="q-item">
+          <span class="q-num">Q 05</span>
+          <div>
+            <div class="q-text">このN1に届けるために「どの媒体で・どのように売るか」を具体的に書いてください。媒体の選定理由・訴求のポイント・コンテンツの方向性まで含めてください。</div>
+            <div class="q-hint">→ N1 → 媒体 → 訴求が一本の線でつながっているか</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="test-block reveal">
+    <div class="test-head">
+      <span class="test-badge" style="background:var(--col2-bg);color:var(--col2);">Test ②</span>
+      <div>
+        <div class="test-head-title">Instagram ダイレクト広告動画の制作</div>
+        <div class="test-head-sub">動画クオリティ・マーケティング視点の表現力を測る</div>
+      </div>
+    </div>
+    <div class="test-body">
+      <div class="test-left">
+        <div>
+          <span class="tag">自分の購入商品</span>
+          <span class="tag">体験系動画</span>
+          <span class="tag">20〜30秒</span>
+          <span class="tag">購買目的</span>
+        </div>
+        <div class="condition-box">
+          <div class="condition-label">制作条件</div>
+          <div class="condition-item">配信先：Instagram 動画広告（縦型・リール想定）</div>
+          <div class="condition-item">尺：20秒〜30秒以内</div>
+          <div class="condition-item">種類：体験系（使用シーン・使用前後など）</div>
+          <div class="condition-item">目的：見たユーザーがそのまま購入するダイレクト広告</div>
+          <div class="condition-item">素材：自分が最近買った商品を使用</div>
+        </div>
+        <div class="ai-note">
+          <div class="ai-note-label">AI 活用OK</div>
+          <div class="ai-note-text">テロップ生成・BGM選定・編集補助など、AI動画ツールを積極的に使ってください。</div>
+        </div>
+      </div>
+      <div class="test-right">
+        <div class="q-item">
+          <span class="q-num">Q 06</span>
+          <div>
+            <div class="q-text">使用する商品と「その商品のターゲット・一番の購買ポイント」を簡単に書いてください。</div>
+            <div class="q-hint">→ マーケティング視点で商品を捉えた上で制作しているか確認</div>
+          </div>
+        </div>
+        <div class="q-item">
+          <span class="q-num">Q 07</span>
+          <div>
+            <div class="q-text">条件をもとに動画を制作し、以下をすべて提出してください。<br>
+              ① 完成動画（ファイルまたはリンク）<br>
+              ② 台本リンク（Google ドキュメント等）<br>
+              ③ 使用素材まとめリンク（Google ドライブ等）
+            </div>
+            <div class="q-hint">→ 撮影・編集スキル・ダイレクト広告としての完成度・制作プロセスの整理力</div>
+          </div>
+        </div>
+        <div class="q-item">
+          <span class="q-num">Q 08</span>
+          <div>
+            <div class="q-text">「冒頭で何を見せてどう引きつけるか」「購買を促すためにどんな工夫をしたか」を1〜2行ずつ書いてください。</div>
+            <div class="q-hint">→ 広告としての意図を持って作れているか・言語化できるか</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="eval-section" id="eval">
+  <div class="section-eyebrow">Evaluation</div>
+  <h2 class="section-title" style="color:rgba(255,255,255,0.9);">採点の視点</h2>
+  <p class="section-lead reveal">知識量やAIの使い方ではなく、アウトプットの質と思考の筋道を見ます。</p>
+  <div class="eval-grid reveal">
+    <div class="eval-item">
+      <div class="eval-num">01</div>
+      <div class="eval-name">リサーチ力</div>
+      <div class="eval-desc">自分で市場を嗅ぎ取り、商品を戦略的に選べるか。</div>
+    </div>
+    <div class="eval-item">
+      <div class="eval-num">02</div>
+      <div class="eval-name">N1の解像度</div>
+      <div class="eval-desc">ターゲットを1人の人間として具体的に描けるか。</div>
+    </div>
+    <div class="eval-item">
+      <div class="eval-num">03</div>
+      <div class="eval-name">戦略の一貫性</div>
+      <div class="eval-desc">N1 → 媒体 → 訴求が論理的につながっているか。</div>
+    </div>
+    <div class="eval-item">
+      <div class="eval-num">04</div>
+      <div class="eval-name">動画の完成度</div>
+      <div class="eval-desc">ダイレクト広告として購買につながる動画になっているか。</div>
+    </div>
+    <div class="eval-item">
+      <div class="eval-num">05</div>
+      <div class="eval-name">意図の言語化</div>
+      <div class="eval-desc">なぜそう作ったか、自分の判断を言葉で説明できるか。</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="apply">
+  <div class="section-eyebrow">Apply</div>
+  <h2 class="cta-title">準備ができたら、フォームから提出してください。</h2>
+  <p class="cta-sub">締め切りまでにGoogleフォームへ回答を入力・送信してください。<br>提出後の修正は受け付けられませんので、見直しを行ってから送信してください。</p>
+  <a href="https://docs.google.com/forms/d/1zVUrQ2ZW1r5znpI0jXjszYCc2ETgHO2K-XuBPxArs88/edit" class="cta-btn">Googleフォームへ進む &nbsp;→</a>
+</section>
+
+<footer>
+  <div class="footer-logo">Intern Test 2025 — Overseas General Agency Team</div>
+  <div class="footer-note">© 2025 All rights reserved.</div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
